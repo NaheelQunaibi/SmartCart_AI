@@ -1,0 +1,4 @@
+JavaScript syntax checks: passed.
+Node.js smoke checks: 7 assertions passed.
+Jest suite: authored, not executed (dependencies not installed).
+Prisma validation, MySQL migration and seed: not executed.
