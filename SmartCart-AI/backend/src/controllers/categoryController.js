@@ -1,0 +1,5 @@
+const db=require('../config/db');
+exports.list=async(req,res)=>{const {rows}=await db.query('SELECT * FROM categories ORDER BY name');res.json({success:true,data:rows});};
+exports.create=async(req,res)=>{const {rows}=await db.query('INSERT INTO categories(name,description) VALUES($1,$2) RETURNING *',[req.body.name,req.body.description||null]);res.status(201).json({success:true,data:rows[0]});};
+exports.update=async(req,res)=>{const {rows}=await db.query('UPDATE categories SET name=COALESCE($1,name),description=COALESCE($2,description) WHERE category_id=$3 RETURNING *',[req.body.name,req.body.description,Number(req.params.id)]);if(!rows[0])return res.status(404).json({success:false,message:'Category not found.'});res.json({success:true,data:rows[0]});};
+exports.remove=async(req,res)=>{const {rows}=await db.query('DELETE FROM categories WHERE category_id=$1 RETURNING category_id',[Number(req.params.id)]);if(!rows[0])return res.status(404).json({success:false,message:'Category not found.'});res.json({success:true,message:'Category deleted.'});};

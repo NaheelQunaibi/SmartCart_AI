@@ -1,0 +1,14 @@
+const router=require('express').Router();const asyncHandler=require('../middleware/asyncHandler');const {authenticate,authorize}=require('../middleware/auth');const validate=require('../middleware/validators');
+const auth=require('../controllers/authController'),products=require('../controllers/productController'),cart=require('../controllers/cartController'),orders=require('../controllers/orderController'),categories=require('../controllers/categoryController'),extra=require('../controllers/extraController');
+const wrap=(fn)=>asyncHandler(fn);
+router.post('/register',validate.registration,wrap(auth.register));router.post('/login',validate.login,wrap(auth.login));router.get('/me',authenticate,wrap(auth.me));
+router.get('/products',wrap(products.list));router.get('/products/:id',wrap(products.get));
+router.post('/products/:id/reviews',authenticate,authorize('CUSTOMER'),validate.review,wrap(extra.review));
+router.get('/categories',wrap(categories.list));
+router.get('/cart',authenticate,authorize('CUSTOMER'),wrap(cart.get));router.post('/cart/items',authenticate,authorize('CUSTOMER'),validate.cartItem,wrap(cart.add));router.patch('/cart/items/:id',authenticate,authorize('CUSTOMER'),validate.quantity,wrap(cart.update));router.delete('/cart/items/:id',authenticate,authorize('CUSTOMER'),wrap(cart.remove));
+router.post('/orders',authenticate,authorize('CUSTOMER'),validate.checkout,wrap(orders.checkout));router.get('/orders',authenticate,authorize('CUSTOMER'),wrap(orders.mine));router.get('/orders/:id',authenticate,authorize('CUSTOMER'),wrap(orders.getMine));
+router.post('/chat',authenticate,authorize('CUSTOMER'),validate.chat,wrap(extra.chat));router.get('/recommendations',authenticate,authorize('CUSTOMER'),wrap(extra.recommendations));
+router.post('/admin/products',authenticate,authorize('ADMIN'),validate.product,wrap(products.create));router.put('/admin/products/:id',authenticate,authorize('ADMIN'),validate.product,wrap(products.update));router.patch('/admin/products/:id',authenticate,authorize('ADMIN'),validate.product,wrap(products.update));router.delete('/admin/products/:id',authenticate,authorize('ADMIN'),wrap(products.remove));
+router.get('/admin/categories',authenticate,authorize('ADMIN'),wrap(categories.list));router.post('/admin/categories',authenticate,authorize('ADMIN'),wrap(categories.create));router.put('/admin/categories/:id',authenticate,authorize('ADMIN'),wrap(categories.update));router.delete('/admin/categories/:id',authenticate,authorize('ADMIN'),wrap(categories.remove));
+router.get('/admin/orders',authenticate,authorize('ADMIN'),wrap(orders.adminList));router.put('/admin/orders/:id',authenticate,authorize('ADMIN'),validate.orderStatus,wrap(orders.adminUpdate));router.patch('/admin/orders/:id/status',authenticate,authorize('ADMIN'),validate.orderStatus,wrap(orders.adminUpdate));router.get('/admin/reports',authenticate,authorize('ADMIN'),wrap(orders.reports));
+module.exports=router;
