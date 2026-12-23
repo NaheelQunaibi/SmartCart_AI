@@ -1,7 +1,16 @@
+# Backend image build context = repo root: send only what the image needs
 .git
-node_modules
-backend/node_modules
-backend/.env
+.github
+**/node_modules
+**/.env
 .env
+.env.*
+!.env.example
 coverage
 *.log
+frontend
+docs
+postman
+database
+backend/tests
+backend/prisma
