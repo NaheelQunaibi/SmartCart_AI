@@ -7,7 +7,12 @@
   },
   "servers": [
     {
-      "url": "/api/v1"
+      "url": "https://smartcart-ai-api-9v1s.onrender.com",
+      "description": "Production server"
+    },
+    {
+      "url": "/api/v1",
+      "description": "Local / relative server"
     }
   ],
   "components": {
