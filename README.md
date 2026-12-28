@@ -1,5 +1,9 @@
 # SmartCart AI – Phase 3
 
+## 🚀 [OPEN SMARTCART AI — LIVE DEMO](https://smartcart-haya-demo.onrender.com)
+
+- [Swagger API Documentation](https://smartcart-haya-demo-api.onrender.com/api-docs)
+- Independent demo deployment with 12 sample products and simulated payment.
 SmartCart AI is a web-based e-commerce platform. This repository contains the existing PostgreSQL schema and frontend placeholders, plus the Phase 3 backend/API and DevOps implementation.
 
 ## Stack
