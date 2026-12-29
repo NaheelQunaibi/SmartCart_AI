@@ -9,8 +9,37 @@ class ProductRepository {
     const sql=`SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON c.category_id=p.category_id ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY p.product_id DESC LIMIT $${values.length-1} OFFSET $${values.length}`;
     const {rows}=await db.query(sql,values); return rows;
   }
-  async findById(id) { const {rows}=await db.query('SELECT p.*,c.name AS category_name FROM products p LEFT JOIN categories c ON c.category_id=p.category_id WHERE p.product_id=$1',[id]); return rows[0]||null; }
-  async create(data) { const {rows}=await db.query(`INSERT INTO products(category_id,name,description,price,stock_quantity,image_url,is_active) VALUES($1,$2,$3,$4,$5,$6,COALESCE($7,TRUE)) RETURNING *`,[data.categoryId||null,data.name,data.description||null,data.price,data.stockQuantity,data.imageUrl||null,data.isActive]); return rows[0]; }
+    async findById(id) {
+    const { rows } = await db.query(
+      `SELECT p.*, c.name AS category_name
+       FROM products p
+       LEFT JOIN categories c ON c.category_id = p.category_id
+       WHERE p.product_id = $1`,
+      [id]
+    );
+
+    const product = rows[0] || null;
+    if (!product) return null;
+
+    const reviewsResult = await db.query(
+      `SELECT
+         r.review_id,
+         r.rating,
+         r.comment,
+         r.create_date,
+         u.first_name,
+         u.last_name
+       FROM reviews r
+       LEFT JOIN users u ON u.user_id = r.user_id
+       WHERE r.product_id = $1
+       ORDER BY r.create_date DESC`,
+      [id]
+    );
+
+    product.reviews = reviewsResult.rows;
+    return product;
+  }
+async create(data) { const {rows}=await db.query(`INSERT INTO products(category_id,name,description,price,stock_quantity,image_url,is_active) VALUES($1,$2,$3,$4,$5,$6,COALESCE($7,TRUE)) RETURNING *`,[data.categoryId||null,data.name,data.description||null,data.price,data.stockQuantity,data.imageUrl||null,data.isActive]); return rows[0]; }
   async update(id,data) {
     const fields={categoryId:'category_id',name:'name',description:'description',price:'price',stockQuantity:'stock_quantity',imageUrl:'image_url',isActive:'is_active'};
     const sets=[],values=[];
