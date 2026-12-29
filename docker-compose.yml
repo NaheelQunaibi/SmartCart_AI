@@ -29,6 +29,9 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-smartcart}:${POSTGRES_PASSWORD:-smartcart_dev_password}@db:5432/${POSTGRES_DB:-smartcart}
       JWT_SECRET: ${JWT_SECRET:-change_this_development_secret_before_use_123456}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1d}
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       BCRYPT_ROUNDS: 12
       CORS_ORIGIN: ${CORS_ORIGIN:-*}
     ports:
